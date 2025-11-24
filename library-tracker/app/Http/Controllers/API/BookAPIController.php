@@ -24,7 +24,7 @@ class BookAPIController extends Controller
             'title'       => 'required|string|max:255',
             'genre'       => 'nullable|string|max:50',
             'isbn'        => 'nullable|string|max:32|unique:books,isbn',
-            'published_at'=> 'nullable|datetime',
+            'published_at'=> 'nullable|date',
         ]);
 
         return Book::create($data);
@@ -41,7 +41,7 @@ class BookAPIController extends Controller
             'title'       => 'sometimes|string|max:255',
             'genre'       => 'nullable|string|max:50',
             'isbn'        => 'nullable|string|max:32|unique:books,isbn,' . $id,
-            'published_at'=> 'nullable|datetime',
+            'published_at'=> 'nullable|date',
         ]);
 
         $book->update($data);

@@ -22,7 +22,7 @@ class LoanAPIController extends Controller
         $data = $request->validate([
             'book_id'     => 'required|exists:books,id',
             'user_id'     => 'required|exists:users,id',
-            'returned_at' => 'nullable|datetime',
+            'returned_at' => 'nullable|date',
         ]);
 
         return Loan::create([
@@ -40,7 +40,7 @@ class LoanAPIController extends Controller
         }
 
         $data = $request->validate([
-            'returned_at' => 'nullable|datetime',
+            'returned_at' => 'nullable|date',
         ]);
 
         $loan->update($data);

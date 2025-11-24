@@ -1,8 +1,10 @@
-<p>Hello ...</p>
+<p>{{ $greeting }}!</p>
 
-<p>
-    This is a friendly reminder that simplicity is the essence of happiness.
-</p>
+@if(!empty($body))
+    <p>{{ $body }}</p>
+@else
+    <p>This is a friendly reminder that simplicity is the essence of happiness.</p>
+@endif
 
 <p>
     Thank you,<br>

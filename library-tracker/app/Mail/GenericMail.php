@@ -2,9 +2,7 @@
 
 namespace App\Mail;
 
-// TODO
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -14,21 +12,20 @@ class GenericMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    /**
-     * Create a new message instance.
-     */
-    public function __construct() // TODO
-    {
-        //
+    public function __construct(
+        public string $subjectLine,
+        public string $greeting = 'Hello',
+        public ?string $body = null,
+    ) {
     }
 
     /**
-     * Get the message envelope.
+     * Create a new message instance.
      */
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: '', // TODO
+            subject: $this->subjectLine,
         );
     }
 
@@ -40,7 +37,8 @@ class GenericMail extends Mailable
         return new Content(
             view: 'emails.generic',
             with: [
-                // TODO
+                'greeting' => $this->greeting,
+                'body'     => $this->body,
             ],
         );
     }
